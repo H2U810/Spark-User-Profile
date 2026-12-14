@@ -73,13 +73,20 @@ with row1_col1:
     st.plotly_chart(fig_pie, use_container_width=True)
 
 with row1_col2:
-    st.subheader("🗺️ 用户地域分布 (Top 8)")
-    city_counts = df_user['city'].value_counts().reset_index()
-    city_counts.columns = ['城市', '人数']
-    fig_bar = px.bar(city_counts, x='城市', y='人数', color='人数',
-                     color_continuous_scale='Teal')
-    fig_bar.update_layout(paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)',
-                          font=dict(color='white'))
+    st.subheader("🌍 用户地域分布 (Top 8)")
+    # 只取前 8 个国家，并把列名改为“国家/地区”
+    city_counts = df_user['city'].value_counts().head(8).reset_index()
+    city_counts.columns = ['国家/地区', '人数']
+    
+    fig_bar = px.bar(
+        city_counts, x='国家/地区', y='人数', 
+        text='人数', color='人数',
+        color_continuous_scale='Teal'
+    )
+    fig_bar.update_layout(
+        paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)',
+        font=dict(color='white'), xaxis_tickangle=-30
+    )
     st.plotly_chart(fig_bar, use_container_width=True)
 
 st.divider()
